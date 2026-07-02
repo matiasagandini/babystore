@@ -1,0 +1,39 @@
+<a href="/products">← Seguir comprando</a>
+
+<h1>🛒 Mi carrito</h1>
+
+<div id="cart-container">
+    {{#each cart.products}}
+    <div class="cart-item" id="cart-item-{{this.product._id}}">
+        <img src="{{#if this.product.thumbnails.[0]}}{{this.product.thumbnails.[0]}}{{else}}/img/no-image.png{{/if}}"
+            alt="{{this.product.title}}">
+        <div>
+            <h3>{{this.product.title}}</h3>
+            <p>Precio unitario: ${{this.product.price}}</p>
+            <p>Cantidad: {{this.quantity}}</p>
+            <p>Subtotal: ${{this.subtotal}}</p>
+        </div>
+        <button class="remove-item" data-pid="{{this.product._id}}">Quitar</button>
+    </div>
+    {{else}}
+    <p>Tu carrito está vacío.</p>
+    {{/each}}
+</div>
+
+<script>
+    const cartId = "{{cart._id}}";
+
+    document.querySelectorAll(".remove-item").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+            const pid = btn.dataset.pid;
+
+            const res = await fetch(`/api/carts/${cartId}/products/${pid}`, {
+                method: "DELETE",
+            });
+
+            if (res.ok) {
+                document.getElementById(`cart-item-${pid}`).remove();
+            }
+        });
+    });
+</script>

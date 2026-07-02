@@ -1,0 +1,36 @@
+<h1>🍼 BabyStore</h1>
+
+<div id="products-container">
+    {{#each products}}
+    <div class="product-card" id="product-{{this._id}}">
+        <img src="{{#if this.thumbnails.[0]}}{{this.thumbnails.[0]}}{{else}}/img/no-image.png{{/if}}"
+            alt="{{this.title}}">
+        <h3>{{this.title}}</h3>
+        <p>{{this.category}}</p>
+        <p class="price">${{this.price}}</p>
+        <a href="/products/{{this._id}}">Ver detalle</a>
+    </div>
+    {{else}}
+    <p>No hay productos disponibles.</p>
+    {{/each}}
+</div>
+
+<div class="pagination">
+    {{#if hasPrevPage}}
+    <a href="/products?page={{prevPage}}">« Anterior</a>
+    {{/if}}
+
+    <span>Página {{page}} de {{totalPages}}</span>
+
+    {{#if hasNextPage}}
+    <a href="/products?page={{nextPage}}">Siguiente »</a>
+    {{/if}}
+</div>
+
+<script>
+    const socket = io();
+
+    socket.on("updateProducts", () => {
+        location.reload();
+    });
+</script>
